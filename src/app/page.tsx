@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight, ShieldCheck, GitBranch, Zap } from 'lucide-re
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 import { PromptComposer } from '@/components/PromptComposer';
+import { ProjectsGridSection } from '@/components/ProjectsGridSection';
 import { WorkOffPlateSection } from '@/components/WorkOffPlateSection';
 import { RoleSwitcher } from '@/components/RoleSwitcher';
 import { CtaBanner } from '@/components/CtaBanner';
@@ -73,6 +74,9 @@ export default function HomePage() {
 
         {/* WORK OFF YOUR PLATE (Animated Sequence Showcase) */}
         <WorkOffPlateSection />
+
+        {/* BENTO PROJECTS & JOBS GRID (5x2) */}
+        <ProjectsGridSection />
 
         {/* THE OPERATING LAYER (3-PILLAR BENTO) */}
         <section className="py-[var(--sec-y)] border-t border-[var(--line)]">

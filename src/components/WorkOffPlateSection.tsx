@@ -152,7 +152,7 @@ export function WorkOffPlateSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const [activeId, setActiveId] = useState<ScenarioId>('overdue-invoice');
   const [elapsedMs, setElapsedMs] = useState<number>(0);
-  const [inView, setInView] = useState(false);
+  const [inView, setInView] = useState(true);
   const [paused, setPaused] = useState(false);
 
   const activeScenario = SCENARIOS.find((s) => s.id === activeId) ?? SCENARIOS[1];
@@ -229,14 +229,14 @@ export function WorkOffPlateSection() {
           </p>
         </div>
 
-        {/* Soft Horizon Gradient Stage */}
+        {/* Warm Golden-Hour Horizon Stage */}
         <div
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
-          className="relative mx-auto max-w-[940px] rounded-[24px] p-6 sm:p-10 md:p-12 overflow-hidden border border-[var(--line)] shadow-[var(--shadow-md)]"
+          className="relative mx-auto max-w-[960px] rounded-[24px] py-10 px-5 sm:py-12 sm:px-10 overflow-hidden border border-[var(--line)] shadow-[var(--shadow-md)]"
           style={{
             background:
-              'radial-gradient(circle at 24% 48%, rgba(236, 178, 96, 0.72) 0%, rgba(236, 178, 96, 0) 48%), radial-gradient(circle at 76% 32%, rgba(212, 176, 198, 0.55) 0%, rgba(212, 176, 198, 0) 52%), linear-gradient(180deg, #dfd4de 0%, #eadac9 46%, #c9c3bd 100%)',
+              'radial-gradient(ellipse 55% 48% at 14% 52%, rgba(246, 189, 86, 0.92) 0%, rgba(242, 174, 92, 0.45) 45%, rgba(242, 174, 92, 0) 75%), radial-gradient(ellipse 60% 45% at 85% 28%, rgba(226, 178, 188, 0.72) 0%, rgba(226, 178, 188, 0) 70%), linear-gradient(180deg, #d7cddb 0%, #eac9b0 38%, #c9a67d 62%, #8e867c 100%)',
           }}
         >
           {/* 3-Tab Pill Switcher */}
@@ -268,8 +268,8 @@ export function WorkOffPlateSection() {
             </div>
           </div>
 
-          {/* Animated Phone / Workflow Card */}
-          <div className="mx-auto max-w-[400px] min-h-[455px] rounded-[24px] bg-[rgba(250,248,243,0.92)] backdrop-blur-xl border border-white/80 shadow-[0_24px_60px_rgba(26,26,22,0.16)] p-4 flex flex-col gap-2.5">
+          {/* Fixed-Height Animated Phone / Workflow Card (fits all steps cleanly with zero clipping) */}
+          <div className="mx-auto max-w-[392px] h-[515px] rounded-[24px] bg-[rgba(250,248,243,0.95)] backdrop-blur-md border border-white/80 shadow-[0_24px_60px_rgba(26,26,22,0.18)] p-3.5 flex flex-col gap-2">
             {activeScenario.steps.map((step) => {
               const isOn = elapsedMs >= step.at;
               const isOff = step.off !== undefined && elapsedMs >= step.off;
@@ -280,17 +280,17 @@ export function WorkOffPlateSection() {
                   <div
                     key={step.id}
                     style={{ animation: 'scIn 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both' }}
-                    className="rounded-[16px] bg-white border border-[var(--line)] p-3.5 shadow-[0_2px_6px_rgba(26,26,22,0.04)]"
+                    className="rounded-[14px] bg-white border border-[var(--line)] p-3 shadow-[0_2px_6px_rgba(26,26,22,0.04)]"
                   >
-                    <div className="flex items-center justify-between gap-2 text-[12px]">
+                    <div className="flex items-center justify-between gap-2 text-[11.5px]">
                       <span className="inline-flex items-center gap-2 font-medium text-[var(--ink)]">
                         <StepIcon app={step.app} color={step.appBadgeColor} />
                         {step.app}
                       </span>
                       <span className="text-[var(--muted)]">{step.time}</span>
                     </div>
-                    <div className="mt-2 text-[14.5px] font-medium text-[var(--ink)]">{step.title}</div>
-                    <div className="mt-0.5 text-[12px] text-[var(--muted)]">{step.subtitle}</div>
+                    <div className="mt-1.5 text-[14px] font-medium text-[var(--ink)] leading-snug">{step.title}</div>
+                    <div className="mt-0.5 text-[11.5px] text-[var(--muted)]">{step.subtitle}</div>
                   </div>
                 );
               }
@@ -300,7 +300,7 @@ export function WorkOffPlateSection() {
                   <div
                     key={step.id}
                     style={{ animation: 'scIn 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both' }}
-                    className="rounded-[12px] bg-white border border-[var(--line)] px-3.5 py-2.5 flex items-center gap-2.5 text-[13px] text-[var(--ink-2)] shadow-[0_1px_3px_rgba(26,26,22,0.03)]"
+                    className="rounded-[11px] bg-white border border-[var(--line)] px-3 py-2 flex items-center gap-2.5 text-[12.5px] text-[var(--ink-2)] shadow-[0_1px_3px_rgba(26,26,22,0.03)]"
                   >
                     <StepIcon app={step.app} color={step.appBadgeColor} />
                     <span>{step.text}</span>
@@ -313,12 +313,12 @@ export function WorkOffPlateSection() {
                   <div
                     key={step.id}
                     style={{ animation: 'scPop 0.35s cubic-bezier(0.3, 1.4, 0.5, 1) both' }}
-                    className="flex justify-end pt-1"
+                    className="flex justify-end pt-0.5"
                   >
-                    <div className="inline-flex items-center gap-1.5 rounded-[16px] rounded-br-[4px] bg-[var(--ink)] px-4 py-3 shadow-sm">
-                      <i className="sc-dot w-[6px] h-[6px] rounded-full bg-[var(--paper)] block" style={{ animationDelay: '0s' }} />
-                      <i className="sc-dot w-[6px] h-[6px] rounded-full bg-[var(--paper)] block" style={{ animationDelay: '0.15s' }} />
-                      <i className="sc-dot w-[6px] h-[6px] rounded-full bg-[var(--paper)] block" style={{ animationDelay: '0.3s' }} />
+                    <div className="inline-flex items-center gap-1.5 rounded-[14px] rounded-br-[4px] bg-[var(--ink)] px-3.5 py-2.5 shadow-sm">
+                      <i className="sc-dot w-[5px] h-[5px] rounded-full bg-[var(--paper)] block" style={{ animationDelay: '0s' }} />
+                      <i className="sc-dot w-[5px] h-[5px] rounded-full bg-[var(--paper)] block" style={{ animationDelay: '0.15s' }} />
+                      <i className="sc-dot w-[5px] h-[5px] rounded-full bg-[var(--paper)] block" style={{ animationDelay: '0.3s' }} />
                     </div>
                   </div>
                 );
@@ -329,7 +329,7 @@ export function WorkOffPlateSection() {
                   <div
                     key={step.id}
                     style={{ animation: 'scIn 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both' }}
-                    className="text-center text-[11px] font-medium text-[var(--muted)] py-0.5"
+                    className="text-center text-[10.5px] font-medium text-[var(--muted)] py-0.5"
                   >
                     {step.time}
                   </div>
@@ -343,11 +343,11 @@ export function WorkOffPlateSection() {
                     style={{ animation: 'scPop 0.4s cubic-bezier(0.3, 1.4, 0.5, 1) both' }}
                     className="flex flex-col items-end"
                   >
-                    <div className="max-w-[84%] rounded-[16px] rounded-br-[4px] bg-[var(--ink)] text-[var(--paper)] px-4 py-3 text-[13px] leading-relaxed shadow-sm">
+                    <div className="max-w-[85%] rounded-[14px] rounded-br-[4px] bg-[var(--ink)] text-[var(--paper)] px-3.5 py-2.5 text-[12.5px] leading-relaxed shadow-sm">
                       {step.text}
                     </div>
-                    <span className="mt-1 inline-flex items-center gap-1 text-[11px] text-[var(--muted)] pr-1">
-                      <Sparkles className="w-3 h-3 text-[var(--brass)]" /> Sent with SaaSFlow
+                    <span className="mt-1 inline-flex items-center gap-1 text-[10.5px] text-[var(--muted)] pr-1">
+                      <Sparkles className="w-2.5 h-2.5 text-[var(--brass)]" /> Sent with SaaSFlow
                     </span>
                   </div>
                 );
@@ -360,7 +360,7 @@ export function WorkOffPlateSection() {
                     style={{ animation: 'scPop 0.4s cubic-bezier(0.3, 1.4, 0.5, 1) both' }}
                     className="flex justify-start"
                   >
-                    <div className="max-w-[78%] rounded-[16px] rounded-bl-[4px] bg-white border border-[var(--line)] text-[var(--ink)] px-4 py-2.5 text-[13px] shadow-xs">
+                    <div className="max-w-[78%] rounded-[14px] rounded-bl-[4px] bg-white border border-[var(--line)] text-[var(--ink)] px-3.5 py-2 text-[12.5px] shadow-xs">
                       {step.text}
                     </div>
                   </div>
@@ -372,7 +372,7 @@ export function WorkOffPlateSection() {
                   <div
                     key={step.id}
                     style={{ animation: 'scPop 0.4s cubic-bezier(0.3, 1.4, 0.5, 1) both' }}
-                    className="rounded-[12px] bg-[#e6f3ea] border border-[#b9dfc4] px-3.5 py-2.5 flex items-center gap-2.5 text-[13px] font-medium text-[#1f5c34]"
+                    className="rounded-[11px] bg-[#e6f3ea] border border-[#b9dfc4] px-3 py-2 flex items-center gap-2.5 text-[12.5px] font-medium text-[#1f5c34]"
                   >
                     <CheckCircle2 className="w-4 h-4 text-[#2ca01c] shrink-0" />
                     <span>{step.text}</span>
