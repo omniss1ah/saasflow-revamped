@@ -1,0 +1,59 @@
+:root {
+  /* SaaSFlow Color Tone (Preserved) + Lindy Surface Hierarchy */
+  --paper: #f2ede4;
+  --paper-deep: #e7dfd0;
+  --card: #faf8f3;
+  --card-hover: #ffffff;
+  --ink: #1a1a16;
+  --ink-2: #34332c;
+  --muted: #6b6658;
+  --line: rgba(26, 26, 22, 0.14);
+  --line-strong: rgba(26, 26, 22, 0.24);
+
+  /* Accents */
+  --brass: #b8752f;
+  --brass-bright: #c8913f;
+  --brass-soft: #f5ebdc;
+  --brass-border: rgba(184, 117, 47, 0.38);
+  --sage: #759277;
+  --slate: #7c8798;
+  --error: #c2412d;
+  --success: #2f6f44;
+
+  /* Dark Contrast Sections */
+  --dark-surface: #1a1a16;
+  --dark-deep: #11110e;
+  --dark-ink: #f2ede4;
+  --dark-muted: rgba(242, 237, 228, 0.72);
+  --dark-line: rgba(242, 237, 228, 0.14);
+
+  /* Layout & Spacing (Measured from Lindy.ai) */
+  --wrap: 1280px;
+  --wrap-narrow: 1184px;
+  --gut: clamp(16px, 4vw, 64px);
+  --sec-y: clamp(72px, 7vw, 104px);
+  --header-h: 80px;
+
+  /* Radii */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 22px;
+  --r-2xl: 28px;
+  --r-pill: 999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(26, 26, 22, 0.05);
+  --shadow-md: 0 12px 32px rgba(26, 26, 22, 0.08);
+  --shadow-lg: 0 24px 60px rgba(26, 26, 22, 0.12);
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (min-width: 961px) {
+  :root {
+    --sec-y: clamp(104px, 10vw, 148px);
+  }
+}
