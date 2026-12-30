@@ -9,6 +9,7 @@ import { WorkOffPlateSection } from '@/components/WorkOffPlateSection';
 import { RoleSwitcher } from '@/components/RoleSwitcher';
 import { CtaBanner } from '@/components/CtaBanner';
 import { Reveal } from '@/components/Reveal';
+import { ToolLink } from '@/components/ToolLink';
 import { LIVE_TOOLS, OPERATING_PILLARS } from '@/data/liveTools';
 import { CASE_STUDIES } from '@/data/caseStudies';
 
@@ -54,7 +55,7 @@ export default function HomePage() {
                 >
                   ^‿^
                 </span>
-                <span>Check my references.</span>
+                <span>Works with your tools.</span>
               </div>
 
               <div className="mt-6 flex flex-wrap items-center justify-center gap-x-9 gap-y-4 max-w-[920px]">
@@ -148,10 +149,10 @@ export default function HomePage() {
               <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
                 <div>
                   <span className="text-[12px] font-semibold uppercase tracking-[0.1em] text-[var(--brass)]">
-                    Live Tools
+                    Demos & Blueprints
                   </span>
                   <h2 className="mt-2 text-[clamp(32px,4vw,48px)] leading-[1.06] tracking-[-0.025em] text-[var(--ink)]">
-                    Ready-to-run automation products
+                    Try a demo, or start from a blueprint
                   </h2>
                 </div>
                 <Link
@@ -166,7 +167,7 @@ export default function HomePage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               {LIVE_TOOLS.map((tool, i) => (
                 <Reveal key={tool.slug} delay={i * 60}>
-                  <Link
+                  <ToolLink
                     href={tool.href}
                     className="group flex flex-col justify-between h-full rounded-[22px] bg-[var(--card)] border border-[var(--line)] p-7 hover:border-[var(--brass)] hover:shadow-[var(--shadow-md)] transition-all"
                   >
@@ -186,7 +187,7 @@ export default function HomePage() {
                         Explore <ArrowRight className="w-3.5 h-3.5" />
                       </span>
                     </div>
-                  </Link>
+                  </ToolLink>
                 </Reveal>
               ))}
             </div>
@@ -215,7 +216,7 @@ export default function HomePage() {
                 {
                   icon: ShieldCheck,
                   title: 'Least-privilege security',
-                  desc: 'Scoped OAuth & API tokens, TLS 1.3 in transit, AES-256 at rest, and zero training on your data.',
+                  desc: 'Scoped OAuth & API tokens, encrypted connections, and only the access each workflow needs.',
                 },
                 {
                   icon: GitBranch,
@@ -244,24 +245,24 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* CASE STUDIES PROOF */}
+        {/* SYSTEM BLUEPRINTS */}
         <section className="py-[var(--sec-y)]">
           <div className="wrap">
             <Reveal>
               <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
                 <div>
                   <span className="text-[12px] font-semibold uppercase tracking-[0.1em] text-[var(--brass)]">
-                    Customer Proof
+                    System Blueprints
                   </span>
                   <h2 className="mt-2 text-[clamp(32px,4vw,48px)] leading-[1.06] tracking-[-0.025em] text-[var(--ink)]">
-                    Teams shipping faster with SaaSFlow
+                    Production blueprints ready to deploy
                   </h2>
                 </div>
                 <Link
                   href="/case-studies"
                   className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[var(--ink)] hover:text-[var(--brass)]"
                 >
-                  All case studies <ArrowRight className="w-4 h-4" />
+                  All blueprints <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
             </Reveal>
@@ -281,7 +282,7 @@ export default function HomePage() {
                     <p className="mt-2 text-[14px] text-[var(--muted)] leading-relaxed">{cs.headline}</p>
                   </div>
                   <div className="mt-5 pt-3 border-t border-[var(--line)] flex items-center justify-between text-[13px] font-medium text-[var(--ink)] group-hover:text-[var(--brass)]">
-                    <span>Read story</span>
+                    <span>View blueprint</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </div>
                 </Link>

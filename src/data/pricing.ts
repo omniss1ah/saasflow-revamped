@@ -37,10 +37,10 @@ export const PRICING_FAQS = [
   },
   {
     q: 'Is there a setup fee for custom automation systems?',
-    a: 'Self-serve plans and live tools require zero setup fee. Dedicated custom n8n architecture engagements are scoped transparently via Contact Sales.',
+    a: 'The demos are free to try. Custom n8n projects are scoped and quoted up front, so you know the cost before work starts.',
   },
   {
     q: 'How does SaaSFlow handle security and data privacy?',
-    a: 'We follow least-privilege credential scoping, TLS 1.3 in transit, AES-256 at rest, and zero model training on your customer or CRM data.',
+    a: 'We request only the access each workflow needs, send data over encrypted HTTPS connections, and can run everything on your own n8n server.',
   },
 ];

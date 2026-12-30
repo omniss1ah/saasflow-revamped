@@ -67,8 +67,8 @@ export function RoleSwitcher() {
         {/* Metrics */}
         <div className="mt-6 grid grid-cols-3 gap-3">
           {current.metrics.map((m) => (
-            <div key={m.label} className="rounded-[14px] bg-[var(--paper)] border border-[var(--line)] p-3.5">
-              <div className="text-[20px] sm:text-[24px] font-semibold tracking-[-0.02em] text-[var(--ink)] font-serif-display">
+            <div key={m.label} className="rounded-[14px] bg-[var(--paper)] border border-[var(--line)] p-2 sm:p-3.5">
+              <div className="text-[13.5px] sm:text-[24px] font-semibold tracking-[-0.02em] text-[var(--ink)] font-serif-display">
                 {m.value}
               </div>
               <div className="text-[12px] text-[var(--muted)] mt-0.5">{m.label}</div>

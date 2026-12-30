@@ -18,7 +18,7 @@ export const HIRE_ROLES: NavRoleItem[] = [
   { slug: 'seo-specialist', label: 'SEO & content', category: 'Marketing', summary: 'Researches keywords, audits technical gaps, and publishes structured briefs.' },
   { slug: 'marketing-strategist', label: 'Marketing strategy', category: 'Marketing', summary: 'Synthesizes campaign performance and competitor moves into actionable roadmaps.' },
   { slug: 'project-manager', label: 'Project management', category: 'Operations', summary: 'Chases blockers, updates Linear/Jira tickets, and sends crisp standup summaries.' },
-  { slug: 'sales-development-rep', label: 'Lead gen & outreach', category: 'Sales', summary: 'Scores inbound leads against BANT criteria, enriches records, and drafts <3s follow-ups.' },
+  { slug: 'sales-development-rep', label: 'Lead gen & outreach', category: 'Sales', summary: 'Scores inbound leads against BANT criteria, enriches records, and drafts follow-ups.' },
   { slug: 'executive-assistant', label: 'Inbox & calendar', category: 'Productivity', summary: 'Triages email, drafts replies in your voice, and coordinates multi-timezone scheduling.' },
   { slug: 'data-analyst', label: 'Data analysis', category: 'Operations', summary: 'Queries Postgres & warehouses, spots anomalies, and delivers charted summaries.' },
   { slug: 'bookkeeper', label: 'Bookkeeping', category: 'Finance', summary: 'Reconciles invoices, categorizes expenses, and flags overdue receivables.' },
@@ -31,7 +31,7 @@ export const HIRE_ROLES: NavRoleItem[] = [
 ];
 
 export const RESOURCE_LINKS = [
-  { label: 'Case Studies', href: '/case-studies', desc: 'See how teams automate real revenue and ops workflows.' },
+  { label: 'Blueprints', href: '/case-studies', desc: 'Workflow designs for sales, recruiting and operations.' },
   { label: 'Docs', href: '/product#architecture', desc: 'Architecture guides, webhook specs, and n8n patterns.' },
   { label: 'Blog', href: '/blog', desc: 'Deep dives on AI automation, agents, and n8n systems.' },
   { label: 'Engineering blog', href: '/engineering', desc: 'Reliability, retries, and production workflow engineering.' },
@@ -69,8 +69,8 @@ export const FOOTER_COLUMNS: NavSection[] = [
   {
     title: 'Comparisons',
     links: [
-      { label: 'SaaSFlow vs Superhuman', href: '/lindy-vs-superhuman' },
-      { label: 'SaaSFlow vs Fyxer', href: '/lindy-vs-fyxer' },
+      { label: 'SaaSFlow vs Zapier', href: '/saasflow-vs-zapier' },
+      { label: 'SaaSFlow vs Make', href: '/saasflow-vs-make' },
       { label: 'AI Email Writer', href: '/ai-email-writer' },
       { label: 'App Builder', href: '/app-builder' },
       { label: 'Meeting Notes', href: '/solutions/meetings' },
@@ -79,7 +79,7 @@ export const FOOTER_COLUMNS: NavSection[] = [
   {
     title: 'Company',
     links: [
-      { label: 'Case Studies', href: '/case-studies' },
+      { label: 'Blueprints', href: '/case-studies' },
       { label: 'Contact Sales', href: '/contact-sales' },
       { label: 'Enterprise', href: '/enterprise' },
       { label: 'Engineering blog', href: '/engineering' },

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function EngineeringBlogPage() {
   return (
     <div className="min-h-screen flex flex-col bg-[var(--paper)]">
-      {/* Minimal custom header matching Lindy /engineering layout */}
+      {/* Minimal custom header for the engineering blog */}
       <header className="border-b border-[var(--line)] py-5">
         <div className="wrap-narrow flex items-center justify-between">
           <div className="flex items-center gap-4">

@@ -13,17 +13,17 @@ export default function SecurityPage() {
       eyebrow="Trust & Security"
       title="Security by"
       italicWord="default."
-      subtitle="Every workflow is engineered with least-privilege credentials, encrypted transport, and zero model training on your business data."
+      subtitle="Every workflow is engineered with least-privilege credentials, encrypted transport, and a clear record of every run."
       highlights={[
-        { title: 'Encrypted at Rest & Transit', desc: 'TLS 1.3 across all webhook endpoints and AES-256 encryption for stored OAuth tokens.' },
-        { title: 'Zero AI Training', desc: 'Prompts and CRM payloads sent to LLM providers are never used to train foundation models.' },
+        { title: 'Encrypted Connections', desc: 'Data moves over HTTPS, and n8n stores your account credentials encrypted.' },
+        { title: 'You Choose the AI Provider', desc: 'We agree with you which AI provider is used and what data it receives before anything is built.' },
         { title: 'Scoped Permissions', desc: 'Each n8n workflow operates with the minimum API scopes required for its specific task.' },
       ]}
       checklist={[
         'Isolated PostgreSQL execution audit logs',
-        'Automatic secret rotation support',
+        'Credentials kept out of workflow code',
         'Idempotency keys prevent duplicate writes',
-        'GDPR & CCPA compliant data handling',
+        'Self-hosted VPC deployment option for data residency',
       ]}
     />
   );

@@ -9,40 +9,40 @@ export interface LiveTool {
 
 export const LIVE_TOOLS: LiveTool[] = [
   {
+    slug: 'client-kit',
+    tag: 'Live demo',
+    title: 'Agency Client Kit',
+    description:
+      'A support agent for your website, automated data imports and client reports in one workspace. Opens with sample data.',
+    stat: 'Opens the working demo',
+    href: 'https://saasflow.duckdns.org/kit/',
+  },
+  {
+    slug: 'home-service',
+    tag: 'Live demo',
+    title: 'Home Service Suite',
+    description:
+      'Customers, scheduling, jobs, invoices and messages for home-service businesses. Opens with sample data and test payments.',
+    stat: 'Opens the working demo',
+    href: 'https://home.saasflow.duckdns.org/',
+  },
+  {
     slug: 'lead-qualification',
-    tag: 'LIVE TOOL',
-    title: 'Autonomous Lead Qualification',
+    tag: 'Blueprint',
+    title: 'Lead Qualification',
     description:
-      'Vets inbound inquiries against custom BANT criteria, scores commercial viability, syncs with PostgreSQL, and stages instant follow-ups in < 3s.',
-    stat: '< 3s Speed-to-Lead',
-    href: '/hire/sales-development-rep',
-  },
-  {
-    slug: 'job-search',
-    tag: 'LIVE TOOL',
-    title: 'Job Search',
-    description:
-      'Search real US job postings by occupation and skill, powered by structured APIs and an automated n8n workflow.',
-    stat: '10 live results',
-    href: '/hire/recruiter',
-  },
-  {
-    slug: 'ai-resume-builder',
-    tag: 'LIVE TOOL',
-    title: 'AI Resume Builder',
-    description:
-      'Paste your raw experience — AI rewrites it into a polished, ATS-optimized resume tailored to any job description.',
-    stat: '1 free resume',
-    href: '/app-builder',
+      'Scores inbound inquiries against your criteria, saves them to PostgreSQL and prepares a follow-up for review.',
+    stat: 'See how it works',
+    href: '/case-study/lead-qualification-pipeline',
   },
   {
     slug: 'ai-proposal-generator',
-    tag: 'LIVE TOOL',
+    tag: 'Blueprint',
     title: 'AI Proposal Generator',
     description:
-      'Paste rough client notes — AI writes the full proposal with 3-tier pricing derived from your budget range.',
-    stat: '1 free proposal',
-    href: '/hire/product-manager',
+      'Turns rough client notes into a scoped proposal with three pricing options.',
+    stat: 'See how it works',
+    href: '/case-study/ai-proposal-generator',
   },
 ];
 

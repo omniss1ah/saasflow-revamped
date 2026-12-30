@@ -1,5 +1,8 @@
 import type { Metadata } from 'next';
 import React from 'react';
+
+// Only the pages listed in generateStaticParams exist; anything else is a 404.
+export const dynamicParams = false;
 import { MarketingLanding } from '@/components/MarketingLanding';
 
 export async function generateStaticParams() {

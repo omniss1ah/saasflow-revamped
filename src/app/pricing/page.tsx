@@ -24,7 +24,7 @@ export default function PricingPage() {
               Simple pricing for <span className="italic">reliable scale.</span>
             </h1>
             <p className="mt-4 text-[17px] text-[var(--muted)]">
-              Start with free live tools, scale seamlessly with credit tiers, or deploy on your own n8n infrastructure.
+              Start with a free demo, scale with credit tiers, or deploy on your own n8n infrastructure.
             </p>
           </div>
 

@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { ArrowRight, Star } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 const PROMPT_CHIPS: { label: string; prompt: string }[] = [
   { label: 'Chase invoices', prompt: 'Chase late invoices every week and send polite reminders via Gmail & Slack.' },
@@ -68,7 +68,7 @@ export function PromptComposer() {
               type="submit"
               className="inline-flex items-center gap-1.5 h-[40px] px-5 rounded-full bg-[var(--ink)] text-[var(--paper)] text-[13.5px] font-medium hover:bg-[var(--ink-2)] transition-colors cursor-pointer"
             >
-              Try for free <ArrowRight className="w-3.5 h-3.5" />
+              Get started <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
         </form>
@@ -95,25 +95,16 @@ export function PromptComposer() {
         </div>
       </div>
 
-      {/* Micro Trust & Rating Strip */}
+      {/* Honest Capability Strip (no unsubstantiated star/credit claims) */}
       <div className="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-[12.5px] text-[var(--ink-2)]">
         <span className="inline-flex items-center gap-1.5">
           <span className="w-1.5 h-1.5 rounded-full bg-[var(--brass)]" />
-          <span className="font-medium">$50 in free credits</span>
+          <span className="font-medium">Built on n8n</span>
         </span>
         <span className="text-[var(--muted)]">•</span>
-        <span className="font-medium">Set up in 2 minutes</span>
-        <span className="inline-flex items-center gap-1 ml-1">
-          <span className="inline-flex items-center justify-center w-4 h-4 rounded-full bg-[#e0523c] text-white text-[10px] font-bold leading-none">
-            G
-          </span>
-          <span className="inline-flex items-center gap-0.5 text-[var(--brass-bright)]" aria-label="4.9 out of 5 stars">
-            {[0, 1, 2, 3, 4].map((i) => (
-              <Star key={i} className="w-3.5 h-3.5 fill-current" />
-            ))}
-          </span>
-          <span className="text-[12px] text-[var(--muted)] ml-0.5">4.9 stars</span>
-        </span>
+        <span className="font-medium">Self-hosted or managed</span>
+        <span className="text-[var(--muted)]">•</span>
+        <span className="font-medium">Postgres logs &amp; retries included</span>
       </div>
     </div>
   );

@@ -16,14 +16,14 @@ export const HOME_ROLE_SHOWCASE: RoleShowcaseItem[] = [
     slug: 'sales-development-rep',
     tabLabel: 'Lead Qualification',
     roleTitle: 'Autonomous Lead Qualifier',
-    badge: 'LIVE TOOL • < 3S HANDOFF',
+    badge: 'INSTANT HANDOFF',
     headline: 'Vet inbound inquiries against custom BANT criteria automatically.',
     description:
       'Every Webflow or Typeform submission is enriched via Clearbit/Apollo, scored against your ICP, synced to PostgreSQL & HubSpot, and routed to Slack with a tailored draft.',
     metrics: [
-      { label: 'Speed-to-lead', value: '< 2.4s' },
-      { label: 'CRM accuracy', value: '99.4%' },
-      { label: 'Hours saved / wk', value: '18 hrs' },
+      { label: 'Runs', value: 'On submit' },
+      { label: 'Scoring', value: 'BANT' },
+      { label: 'Output', value: 'CRM + alert' },
     ],
     workflowSteps: [
       { step: '01 Signal arrives', detail: 'Webflow form + domain enrichment', status: 'Verified' },
@@ -41,9 +41,9 @@ export const HOME_ROLE_SHOWCASE: RoleShowcaseItem[] = [
     description:
       'Reads incoming threads, drafts context-aware replies using your past tone, books across timezones, and logs action items straight into Notion.',
     metrics: [
-      { label: 'Draft acceptance', value: '88%' },
-      { label: 'Triage latency', value: '1.2s' },
-      { label: 'Time reclaimed', value: '11 hrs/wk' },
+      { label: 'Replies', value: 'Drafted' },
+      { label: 'Runs', value: 'Per email' },
+      { label: 'You approve', value: 'Every send' },
     ],
     workflowSteps: [
       { step: '01 Thread arrives', detail: 'Gmail webhook + sender history', status: 'Classified' },
@@ -61,8 +61,8 @@ export const HOME_ROLE_SHOWCASE: RoleShowcaseItem[] = [
     description:
       'Pulls spend from Meta & Google Ads, revenue from Stripe, and pipeline from HubSpot into one audited executive brief delivered to Slack and email.',
     metrics: [
-      { label: 'Sources unified', value: '14+' },
-      { label: 'Manual spreadsheets', value: '0' },
+      { label: 'Sources', value: 'Ads + CRM' },
+      { label: 'Format', value: 'One brief' },
       { label: 'Delivery schedule', value: 'Mon 8:00 AM' },
     ],
     workflowSteps: [
@@ -81,9 +81,9 @@ export const HOME_ROLE_SHOWCASE: RoleShowcaseItem[] = [
     description:
       'Connects Zendesk to Stripe, Shopify, and internal Postgres logs so refunds, status checks, and account resets resolve in seconds with full audit trails.',
     metrics: [
-      { label: 'Auto-resolved', value: '64%' },
-      { label: 'First response', value: '4.1s' },
-      { label: 'CSAT score', value: '4.9 / 5' },
+      { label: 'Handles', value: 'Tier 1' },
+      { label: 'Runs', value: '24/7' },
+      { label: 'Edge cases', value: 'To a human' },
     ],
     workflowSteps: [
       { step: '01 Ticket opened', detail: 'Zendesk webhook + customer ID', status: 'Ingested' },
@@ -101,9 +101,9 @@ export const HOME_ROLE_SHOWCASE: RoleShowcaseItem[] = [
     description:
       'Eliminate brittle point-to-point zaps. SaaSFlow runs structured n8n pipelines with idempotency keys, error alerts in Slack, and full execution logs.',
     metrics: [
-      { label: 'Uptime SLA', value: '99.95%' },
-      { label: 'Silent failures', value: '0' },
-      { label: 'Retry coverage', value: '100%' },
+      { label: 'Failures', value: 'Alerted' },
+      { label: 'Runs', value: 'Logged' },
+      { label: 'Retries', value: 'Automatic' },
     ],
     workflowSteps: [
       { step: '01 Trigger validated', detail: 'Schema check + idempotency key', status: 'Valid' },
@@ -116,14 +116,14 @@ export const HOME_ROLE_SHOWCASE: RoleShowcaseItem[] = [
     slug: 'recruiter',
     tabLabel: 'Recruiting',
     roleTitle: 'Talent & Resume Screener',
-    badge: 'LIVE TOOL • ATS READY',
+    badge: 'ATS READY',
     headline: 'Screen applicants, tailor resumes, and coordinate interviews fast.',
     description:
       'Parses PDFs, scores candidates against role rubrics, syncs with Greenhouse or Lever, and sends personalized scheduling links automatically.',
     metrics: [
-      { label: 'Screen time', value: '6s / CV' },
-      { label: 'Bias-free rubric', value: 'Structured' },
-      { label: 'Shortlist speed', value: '5x faster' },
+      { label: 'Input', value: 'PDF CVs' },
+      { label: 'Rubric', value: 'Structured' },
+      { label: 'Final call', value: 'Yours' },
     ],
     workflowSteps: [
       { step: '01 CV uploaded', detail: 'ATS webhook + PDF extraction', status: 'Parsed' },
@@ -141,9 +141,9 @@ export const HOME_ROLE_SHOWCASE: RoleShowcaseItem[] = [
     description:
       'Watches Stripe, QuickBooks, and bank feeds to categorize transactions, flag discrepancies, and send polite payment reminders.',
     metrics: [
-      { label: 'Close speed', value: '3 days faster' },
-      { label: 'Match rate', value: '98.7%' },
-      { label: 'Overdue recovery', value: '+24%' },
+      { label: 'Reminders', value: 'Scheduled' },
+      { label: 'Matching', value: 'Automatic' },
+      { label: 'Exceptions', value: 'Flagged' },
     ],
     workflowSteps: [
       { step: '01 Invoice event', detail: 'Stripe + QuickBooks sync', status: 'Matched' },
@@ -156,13 +156,13 @@ export const HOME_ROLE_SHOWCASE: RoleShowcaseItem[] = [
     slug: 'product-manager',
     tabLabel: 'Proposal & Specs',
     roleTitle: 'AI Proposal & Spec Builder',
-    badge: 'LIVE TOOL • 3-TIER PRICING',
+    badge: '3-TIER PRICING',
     headline: 'Turn rough client call notes into structured proposals and specs.',
     description:
       'Ingests meeting transcripts, extracts scope, timeline, and budget constraints, and generates a polished 3-tier proposal ready for review.',
     metrics: [
-      { label: 'Draft time', value: '45 sec' },
-      { label: 'Close rate lift', value: '+19%' },
+      { label: 'Input', value: 'Call notes' },
+      { label: 'Options', value: '3 tiers' },
       { label: 'Export formats', value: 'PDF / Notion' },
     ],
     workflowSteps: [

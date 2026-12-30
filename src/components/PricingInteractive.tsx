@@ -40,10 +40,10 @@ export function PricingInteractive() {
               <span className="text-[14px] text-[var(--muted)]">/ month</span>
             </div>
             <p className="mt-3 text-[14.5px] text-[var(--muted)]">
-              Try live tools and test up to 400 workflow credits before committing.
+              Try our live demos and talk through your workflow before committing.
             </p>
             <ul className="mt-6 space-y-3 text-[14px] text-[var(--ink-2)]">
-              {['400 free credits / month', 'Access to all 4 Live Tools', 'Standard webhook triggers', 'Community documentation'].map((f) => (
+              {['Both live demos, no payment needed', 'A review of the workflow you describe', 'A suggested automation plan', 'No obligation to continue'].map((f) => (
                 <li key={f} className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-[var(--sage)] shrink-0 mt-0.5" />
                   <span>{f}</span>
@@ -153,14 +153,14 @@ export function PricingInteractive() {
             </div>
             <div className="mt-3 font-serif-display text-[44px] leading-none">Custom</div>
             <p className="mt-3 text-[14.5px] text-[var(--dark-muted)]">
-              Self-hosted n8n clusters, custom SLAs, SOC 2 controls, and dedicated workflow engineers.
+              Self-hosted n8n clusters, agreed support terms, and hands-on workflow engineering.
             </p>
             <ul className="mt-6 space-y-3 text-[14px] text-[var(--dark-ink)]">
               {[
                 'Unlimited volume & custom rate limits',
                 'Self-hosted or VPC-isolated deployment',
                 'Custom n8n node & API development',
-                '99.95% uptime SLA & dedicated architect',
+                'Support terms agreed in writing',
               ].map((f) => (
                 <li key={f} className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-[var(--brass-bright)] shrink-0 mt-0.5" />

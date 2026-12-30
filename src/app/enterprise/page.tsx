@@ -13,16 +13,16 @@ export default function EnterprisePage() {
       eyebrow="Enterprise"
       title="Automation built for"
       italicWord="enterprise scale."
-      subtitle="Deploy SaaSFlow workflows inside your own VPC or self-hosted n8n cluster with full auditability, custom SLAs, and dedicated engineering support."
+      subtitle="Deploy SaaSFlow workflows inside your own VPC or self-hosted n8n cluster with full run history and hands-on engineering support."
       highlights={[
-        { title: 'VPC & Self-Hosted', desc: 'Run n8n workers and PostgreSQL logs inside your own cloud perimeter with zero external data retention.' },
-        { title: '99.95% Uptime SLA', desc: 'Redundant queue workers, dead-letter recovery, and real-time PagerDuty/Slack alerting.' },
+        { title: 'VPC & Self-Hosted', desc: 'Run n8n workers and PostgreSQL logs inside your own cloud perimeter so your data stays under your control.' },
+        { title: 'Failure Alerts', desc: 'Retries, failed-run handling, and alerts sent to the channel your team already watches.' },
         { title: 'Dedicated Architects', desc: 'Work directly with senior workflow engineers to map, build, and maintain mission-critical pipelines.' },
       ]}
       checklist={[
-        'SAML SSO & role-based access control',
+        'Scoped API credentials & environment isolation',
         'Custom n8n node & internal API integration',
-        'SOC 2 aligned logging & retention policies',
+        'PostgreSQL execution logging & retention controls',
         'Staging & production Git promotion flow',
       ]}
     />

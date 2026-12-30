@@ -1,0 +1,36 @@
+# SaaSFlow website on the VPS (/opt/saasflow-web/deploy). Run: bash deploy.sh
+# Separate from /opt/vps-stack, so a deploy never restarts Caddy, Redis or n8n.
+name: saasflow-web
+
+services:
+  web:
+    build:
+      context: ..
+      args:
+        NEXT_PUBLIC_SITE_URL: ${SITE_URL}
+    image: saasflow-web:latest
+    container_name: saasflow-web
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${WEB_PORT:-3300}:3000"
+    environment:
+      CONTACT_WEBHOOK_URL: ${CONTACT_WEBHOOK_URL}
+      LEADS_STORE_PATH: /app/data/leads.jsonl
+    volumes:
+      - leads:/app/data # leads survive rebuilds; never run "down -v"
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/api/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    networks: [edge]
+
+volumes:
+  leads:
+
+networks:
+  edge:
+    external: true
+    name: n8n_internal-net

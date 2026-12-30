@@ -17,7 +17,7 @@ export default function PrivacyPage() {
             SaaSFlow Studio respects your privacy. We collect only the information required to design, deploy, and monitor your requested n8n workflow automations.
           </p>
           <p>
-            Customer payloads processed through SaaSFlow workflows are encrypted in transit (TLS 1.3) and at rest (AES-256), and are never used to train third-party AI models.
+            When you submit a form on this site, we store the details you enter (email, name, company and message) and send them to our team so we can reply. We do not sell this information. To have it removed, send us a request through the contact form.
           </p>
         </div>
       </main>

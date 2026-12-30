@@ -28,6 +28,8 @@ export default function SitemapHtmlPage() {
                   ['/product', 'Product'],
                   ['/pricing', 'Pricing'],
                   ['/enterprise', 'Enterprise'],
+                  ['/saasflow-vs-zapier', 'SaaSFlow vs Zapier'],
+                  ['/saasflow-vs-make', 'SaaSFlow vs Make'],
                   ['/security', 'Security'],
                   ['/contact-sales', 'Contact Sales'],
                   ['/changelog', 'Changelog'],

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function ContactSalesPage() {
   return (
     <div className="min-h-screen flex flex-col bg-[var(--paper)]">
-      {/* Intentionally omits <header> to match Lindy.ai /contact-sales layout */}
+      {/* Intentionally omits <header> to keep the form distraction-free */}
       <main className="flex-1 py-14 sm:py-20 px-4">
         <Suspense fallback={<div className="text-center py-12 text-[var(--muted)]">Loading form...</div>}>
           <ContactWizard />

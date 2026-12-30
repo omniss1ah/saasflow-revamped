@@ -8,8 +8,8 @@ import { CtaBanner } from '@/components/CtaBanner';
 import { CASE_STUDIES } from '@/data/caseStudies';
 
 export const metadata: Metadata = {
-  title: 'Case Studies',
-  description: 'How operations and revenue teams automate real work with SaaSFlow.',
+  title: 'System Blueprints',
+  description: 'Production n8n workflow blueprints ready to deploy across sales, recruiting, and ops.',
 };
 
 export default function CaseStudiesPage() {
@@ -20,10 +20,10 @@ export default function CaseStudiesPage() {
         <div className="wrap-narrow">
           <div className="max-w-[680px] mb-12">
             <span className="text-[12px] font-semibold uppercase tracking-[0.1em] text-[var(--brass)]">
-              Case Studies
+              System Blueprints
             </span>
             <h1 className="mt-2 text-[clamp(38px,5vw,64px)] leading-[1.03] tracking-[-0.03em] text-[var(--ink)]">
-              Measured results in <span className="italic">production.</span>
+              Architecture ready for <span className="italic">production.</span>
             </h1>
           </div>
 

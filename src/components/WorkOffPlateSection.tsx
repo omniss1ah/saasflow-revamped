@@ -24,7 +24,7 @@ interface Scenario {
   steps: ScenarioStep[];
 }
 
-// Exact measured timeline from Lindy.ai: 0 -> 900 -> 1700(dots off at 2600) -> 2600 -> 3900 -> 4700 -> 5400 -> 6100
+// Animation timeline (ms): 0 -> 900 -> 1700(dots off at 2600) -> 2600 -> 3900 -> 4700 -> 5400 -> 6100
 const SCENARIOS: Scenario[] = [
   {
     id: 'new-lead',

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import React from 'react';
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
 import { ArrowRight } from 'lucide-react';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
@@ -20,6 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function BlogCategoryPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const cat = BLOG_CATEGORIES.find((c) => c.slug === slug);
+  if (!cat) notFound();
   const posts = BLOG_POSTS.filter((p) => p.category === slug);
 
   return (
@@ -32,7 +34,7 @@ export default async function BlogCategoryPage({ params }: { params: Promise<{ s
               Category
             </span>
             <h1 className="mt-2 text-[clamp(38px,5vw,60px)] leading-[1.03] tracking-[-0.03em] text-[var(--ink)]">
-              {cat?.label ?? slug}
+              {cat.label}
             </h1>
           </div>
 

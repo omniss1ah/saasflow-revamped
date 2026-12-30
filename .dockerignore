@@ -1,0 +1,9 @@
+node_modules
+.next
+.git
+docs
+/data
+deploy
+.env
+.env.local
+*.log

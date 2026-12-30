@@ -5,11 +5,12 @@ import { ArrowRight, ArrowUpRight, Layers, Cpu, Lock, Workflow } from 'lucide-re
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 import { CtaBanner } from '@/components/CtaBanner';
+import { ToolLink } from '@/components/ToolLink';
 import { LIVE_TOOLS, OPERATING_PILLARS } from '@/data/liveTools';
 
 export const metadata: Metadata = {
   title: 'Product',
-  description: 'Explore SaaSFlow n8n workflow architecture, live tools, and production observability.',
+  description: 'Explore SaaSFlow n8n workflow architecture, demos, and production observability.',
 };
 
 export default function ProductPage() {
@@ -55,10 +56,10 @@ export default function ProductPage() {
           </section>
 
           <section className="mb-20">
-            <h2 className="text-[clamp(28px,3.5vw,42px)] text-[var(--ink)] mb-8">Live Automation Products</h2>
+            <h2 className="text-[clamp(28px,3.5vw,42px)] text-[var(--ink)] mb-8">Demos and blueprints</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               {LIVE_TOOLS.map((tool) => (
-                <Link
+                <ToolLink
                   key={tool.slug}
                   href={tool.href}
                   className="group rounded-[22px] bg-[var(--card)] border border-[var(--line)] p-7 hover:border-[var(--brass)] transition-all"
@@ -72,7 +73,7 @@ export default function ProductPage() {
                   <h3 className="text-[22px] text-[var(--ink)]">{tool.title}</h3>
                   <p className="mt-2 text-[14.5px] text-[var(--muted)] leading-relaxed">{tool.description}</p>
                   <div className="mt-4 text-[13px] font-medium text-[var(--ink-2)]">{tool.stat}</div>
-                </Link>
+                </ToolLink>
               ))}
             </div>
           </section>
@@ -82,7 +83,7 @@ export default function ProductPage() {
               { icon: Workflow, title: 'n8n Native', desc: 'Clean sub-workflows, webhooks, and cron triggers.' },
               { icon: Cpu, title: 'Structured AI', desc: 'JSON-schema outputs with fallback validation.' },
               { icon: Layers, title: 'Postgres Logs', desc: 'Every run, retry, and payload audited.' },
-              { icon: Lock, title: 'Zero Training', desc: 'Your CRM and customer data stays private.' },
+              { icon: Lock, title: 'Scoped Access', desc: 'Only the permissions each workflow needs.' },
             ].map((item) => {
               const Icon = item.icon;
               return (

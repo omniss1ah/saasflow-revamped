@@ -1,5 +1,5 @@
 :root {
-  /* SaaSFlow Color Tone (Preserved) + Lindy Surface Hierarchy */
+  /* SaaSFlow Color Tone and surface hierarchy */
   --paper: #f2ede4;
   --paper-deep: #e7dfd0;
   --card: #faf8f3;
@@ -27,7 +27,7 @@
   --dark-muted: rgba(242, 237, 228, 0.72);
   --dark-line: rgba(242, 237, 228, 0.14);
 
-  /* Layout & Spacing (Measured from Lindy.ai) */
+  /* Layout & Spacing */
   --wrap: 1280px;
   --wrap-narrow: 1184px;
   --gut: clamp(16px, 4vw, 64px);

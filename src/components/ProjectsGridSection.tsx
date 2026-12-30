@@ -23,10 +23,10 @@ interface ProjectCard {
 const PROJECTS: ProjectCard[] = [
   {
     title: 'Autonomous Lead Qualifier',
-    description: 'Vets inbound inquiries against custom BANT criteria and syncs with PostgreSQL in < 3s.',
-    href: '/hire/sales-development-rep',
+    description: 'Vets inbound inquiries against custom BANT criteria and syncs with PostgreSQL.',
+    href: '/case-study/lead-qualification-pipeline',
     bg: '#f0d7bd',
-    miniHeader: 'Live leads · BANT',
+    miniHeader: 'Example · BANT',
     rows: [
       { left: 'Northstar Ops', mid: '1.8s', pill: 'Score 92', pillTone: 'green' },
       { left: 'Brightline Co', mid: '2.1s', pill: 'Booked', pillTone: 'blue' },
@@ -40,9 +40,9 @@ const PROJECTS: ProjectCard[] = [
   {
     title: 'Job Search',
     description: 'Searches real US job postings by occupation and skill via Adzuna and n8n.',
-    href: '/hire/recruiter',
+    href: '/case-study/job-search-aggregator',
     bg: '#d5e1ec',
-    miniHeader: 'US Jobs · Live API',
+    miniHeader: 'Example · US jobs',
     miniRight: '10 results',
     rows: [
       { left: 'n8n Engineer', mid: 'Remote', pill: '$145k', pillTone: 'green' },
@@ -57,10 +57,10 @@ const PROJECTS: ProjectCard[] = [
   {
     title: 'AI Resume Builder',
     description: 'Turns raw experience into a polished, ATS-optimized resume tailored to any role.',
-    href: '/app-builder',
+    href: '/case-study/ai-resume-tailoring',
     bg: '#d6e2d5',
     miniHeader: 'Resume · ATS Ready',
-    miniRight: '98% match',
+    miniRight: 'Example',
     rows: [
       { left: 'Keywords aligned', pill: '14/14', pillTone: 'green' },
       { left: 'Exported PDF', pill: 'Ready', pillTone: 'blue' },
@@ -74,7 +74,7 @@ const PROJECTS: ProjectCard[] = [
   {
     title: 'AI Proposal Generator',
     description: 'Converts rough client call notes into a full proposal with 3-tier pricing.',
-    href: '/hire/product-manager',
+    href: '/case-study/ai-proposal-generator',
     bg: '#f2deaa',
     miniHeader: 'Proposal · 3-Tier',
     rows: [
@@ -124,7 +124,7 @@ const PROJECTS: ProjectCard[] = [
     description: 'Triages email threads, drafts replies in your voice, and books across timezones.',
     href: '/hire/executive-assistant',
     bg: '#f0d7bd',
-    miniHeader: 'Inbox · 88% drafted',
+    miniHeader: 'Inbox · Drafts',
     rows: [
       { left: 'VIP thread', pill: 'Staged', pillTone: 'green' },
       { left: 'Thu 2 PM', pill: 'Booked', pillTone: 'blue' },
@@ -194,7 +194,7 @@ export function ProjectsGridSection() {
             in your business.
           </h2>
           <p className="mt-4 text-[15.5px] sm:text-[16.5px] text-[var(--muted)]">
-            The live tools and n8n workflows teams deploy most. Tell us once and we take it from there.
+            Example n8n workflows we can build for you. Tell us once and we take it from there.
           </p>
         </div>
 
@@ -288,7 +288,7 @@ export function ProjectsGridSection() {
               href="/contact-sales"
               className="mt-5 w-full h-[40px] rounded-full bg-[var(--ink)] text-[var(--paper)] text-[13px] font-medium inline-flex items-center justify-center gap-1.5 hover:bg-[var(--ink-2)] transition-colors"
             >
-              Try for free <ArrowRight className="w-3.5 h-3.5" />
+              Start a project <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
         </div>

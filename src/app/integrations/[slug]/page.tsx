@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import React from 'react';
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
@@ -22,14 +23,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function IntegrationDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const item = INTEGRATIONS.find((i) => i.slug === slug) ?? {
-    slug,
-    name: slug.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()),
-    category: 'Custom Connector',
-    shortDesc: 'Connect via native webhook, OAuth2, or custom n8n HTTP Request node with full retry coverage.',
-    triggers: ['Webhook event', 'Scheduled poll'],
-    actions: ['Sync records', 'Trigger downstream workflow'],
-  };
+  const item = INTEGRATIONS.find((i) => i.slug === slug);
+  if (!item) notFound();
 
   return (
     <div className="min-h-screen flex flex-col bg-[var(--paper)]">

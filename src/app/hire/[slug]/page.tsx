@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import React from 'react';
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
@@ -22,12 +23,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function HireRoleDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const role = HIRE_ROLES.find((r) => r.slug === slug) ?? {
-    slug,
-    label: slug.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()),
-    category: 'Automation',
-    summary: 'Custom n8n workflow automation tailored to your team tools and approval gates.',
-  };
+  const role = HIRE_ROLES.find((r) => r.slug === slug);
+  if (!role) notFound();
 
   return (
     <div className="min-h-screen flex flex-col bg-[var(--paper)]">

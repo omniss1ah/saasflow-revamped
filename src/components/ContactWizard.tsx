@@ -6,12 +6,13 @@ import { useSearchParams } from 'next/navigation';
 import { ArrowLeft, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { BrandMark } from './BrandMark';
 
-const FREE_DOMAINS = new Set(['gmail.com', 'yahoo.com', 'hotmail.com', 'outlook.com', 'icloud.com']);
-
 export function ContactWizard() {
   const searchParams = useSearchParams();
   const initialEmail = searchParams.get('email') || '';
-  const initialWorkflow = searchParams.get('workflow') || '';
+  const plan = searchParams.get('plan');
+  const credits = searchParams.get('credits');
+  const initialWorkflow =
+    searchParams.get('workflow') || (plan ? `Interested in the ${plan} plan${credits ? ` (${credits} credits / month)` : ''}. ` : '');
 
   const [step, setStep] = useState(1);
   const [email, setEmail] = useState(initialEmail);
@@ -26,16 +27,11 @@ export function ContactWizard() {
   const validateStep1 = () => {
     const trimmed = email.trim().toLowerCase();
     if (!trimmed) {
-      setError('Enter your work email.');
+      setError('Enter your email address.');
       return false;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
       setError('Enter a valid email address.');
-      return false;
-    }
-    const domain = trimmed.split('@')[1] || '';
-    if (FREE_DOMAINS.has(domain)) {
-      setError('Please use your work email address (e.g. you@company.com).');
       return false;
     }
     setError('');
@@ -49,7 +45,7 @@ export function ContactWizard() {
       return;
     }
     if (step === 3 && !company.trim()) {
-      setError('Please enter your company name.');
+      setError('Please enter your company or project name.');
       return;
     }
     setError('');
@@ -64,7 +60,7 @@ export function ContactWizard() {
       const res = await fetch('/api/contact-sales', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, name, company, teamSize, useCase }),
+        body: JSON.stringify({ type: 'contact-sales', email, name, company, teamSize, useCase }),
       });
       const data = await res.json();
       if (!res.ok || !data.ok) {
@@ -93,10 +89,10 @@ export function ContactWizard() {
       {ticketId ? (
         <div className="rounded-[24px] bg-[var(--card)] border border-[var(--line)] shadow-[var(--shadow-md)] p-8 text-center">
           <CheckCircle2 className="w-10 h-10 text-[var(--sage)] mx-auto mb-4" />
-          <h1 className="text-[32px] text-[var(--ink)]">Request received</h1>
+          <h1 className="text-[32px] text-[var(--ink)]">Request saved</h1>
           <p className="mt-3 text-[15.5px] text-[var(--muted)]">
-            Reference <strong className="text-[var(--ink)]">{ticketId}</strong> has been logged for{' '}
-            <strong className="text-[var(--ink)]">{email}</strong>. A SaaSFlow workflow architect will reach out shortly.
+            Reference <strong className="text-[var(--ink)]">{ticketId}</strong> has been saved for{' '}
+            <strong className="text-[var(--ink)]">{email}</strong>. Our team will follow up shortly.
           </p>
           <Link
             href="/"
@@ -129,10 +125,10 @@ export function ContactWizard() {
                 Talk to SaaSFlow
               </legend>
               <p className="mt-2 text-[14.5px] text-[var(--muted)]">
-                Start with your work email so we can route your workflow inquiry.
+                Enter your email (Gmail, Outlook, or company domain) so we can follow up on your workflow.
               </p>
               <label htmlFor="cs-email" className="block mt-6 text-[13.5px] font-medium text-[var(--ink)]">
-                Work email
+                Email address
               </label>
               <input
                 id="cs-email"
@@ -142,7 +138,7 @@ export function ContactWizard() {
                   setEmail(e.target.value);
                   if (error) setError('');
                 }}
-                placeholder="you@company.com"
+                placeholder="you@company.com or you@gmail.com"
                 className={`mt-2 w-full h-[50px] px-4 rounded-[12px] bg-white border text-[15px] text-[var(--ink)] focus:outline-none ${
                   error ? 'border-[var(--error)]' : 'border-[var(--line-strong)] focus:border-[var(--brass)]'
                 }`}
@@ -162,6 +158,7 @@ export function ContactWizard() {
                 id="cs-name"
                 type="text"
                 value={name}
+                maxLength={120}
                 onChange={(e) => {
                   setName(e.target.value);
                   if (error) setError('');
@@ -175,20 +172,21 @@ export function ContactWizard() {
           {step === 3 && (
             <fieldset>
               <legend className="font-serif-display text-[30px] leading-tight text-[var(--ink)]">
-                Your company
+                Company or project
               </legend>
               <label htmlFor="cs-company" className="block mt-6 text-[13.5px] font-medium text-[var(--ink)]">
-                Company name
+                Company / business name
               </label>
               <input
                 id="cs-company"
                 type="text"
                 value={company}
+                maxLength={160}
                 onChange={(e) => {
                   setCompany(e.target.value);
                   if (error) setError('');
                 }}
-                placeholder="Acme Logistics"
+                placeholder="Acme Studio"
                 className="mt-2 w-full h-[50px] px-4 rounded-[12px] bg-white border border-[var(--line-strong)] text-[15px] text-[var(--ink)] focus:outline-none focus:border-[var(--brass)]"
               />
             </fieldset>
@@ -230,6 +228,7 @@ export function ContactWizard() {
                 id="cs-usecase"
                 rows={4}
                 value={useCase}
+                maxLength={3000}
                 onChange={(e) => setUseCase(e.target.value)}
                 placeholder="Describe the tools, triggers, and manual handoffs you want to automate..."
                 className="mt-2 w-full p-4 rounded-[12px] bg-white border border-[var(--line-strong)] text-[15px] text-[var(--ink)] focus:outline-none focus:border-[var(--brass)]"
@@ -275,7 +274,7 @@ export function ContactWizard() {
                 disabled={submitting}
                 className="inline-flex items-center gap-2 h-[46px] px-6 rounded-full bg-[var(--brass)] hover:bg-[var(--brass-bright)] text-[var(--paper)] text-[14.5px] font-medium transition-colors cursor-pointer disabled:opacity-60"
               >
-                {submitting ? 'Sending...' : 'Submit request'}
+                {submitting ? 'Saving...' : 'Submit request'}
               </button>
             )}
           </div>
