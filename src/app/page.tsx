@@ -5,6 +5,7 @@ import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 import { PromptComposer } from '@/components/PromptComposer';
 import { ProjectsGridSection } from '@/components/ProjectsGridSection';
+import { ChannelsSection } from '@/components/ChannelsSection';
 import { WorkOffPlateSection } from '@/components/WorkOffPlateSection';
 import { RoleSwitcher } from '@/components/RoleSwitcher';
 import { CtaBanner } from '@/components/CtaBanner';
@@ -78,6 +79,9 @@ export default function HomePage() {
 
         {/* BENTO PROJECTS & JOBS GRID (5x2) */}
         <ProjectsGridSection />
+
+        {/* TEXT, CALL OR MEET WITH ME (3-Column Channels) */}
+        <ChannelsSection />
 
         {/* THE OPERATING LAYER (3-PILLAR BENTO) */}
         <section className="py-[var(--sec-y)] border-t border-[var(--line)]">

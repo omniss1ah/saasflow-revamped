@@ -2,6 +2,9 @@ import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
   output: 'standalone',
+  // Hostinger web hosting: its old glibc rules out Turbopack (hence --webpack in package.json),
+  // and its thread limit crashes the build with one worker per CPU.
+  experimental: { cpus: 1 },
   // Tool pages of the previous site. Temporary (307), so the addresses can be reused later.
   async redirects() {
     const map: Record<string, string> = {
